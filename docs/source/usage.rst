@@ -1,31 +1,21 @@
 Usage
 =====
 
-Installation
-------------
+Environment setup
+-----------------
 
-From the repository root, install the evaluation package:
+Follow ``README.rst`` to create the ``SeqEval`` conda environment, install
+``requirements.txt``, and install FlashAttention from the required local wheel.
+Alternatively, run ``setup_env.sh`` with the wheel path. Activate ``SeqEval``
+before running the notebooks or benchmark scripts.
 
-.. code-block:: bash
-
-   pip install -e .
-
-For the full GPU benchmark environment, follow ``README.rst`` and run
-``setup_env.sh`` with the required local FlashAttention wheel. Activate
-``SeqEval`` before launching benchmark runs.
-
-Sequence evaluation
+Sequence Evaluation
 -------------------
 
-.. code-block:: python
+See ``tutorials/SeqEval_tutorial.ipynb`` for individual metrics, model and motif
+features, seqlet metrics, BLAT, ranking, result storage, and one-call workflows.
+Open the notebook from the repository root or its ``tutorials`` directory.
 
-   import pandas as pd
-   from seqeval import SeqEval
-
-   evaluation = SeqEval(pd.DataFrame({"Sequence": ["ACGT", "GGGG"]}))
-   evaluation.cal.add_GC_content()
-   evaluation.save("seqeval_state.pkl")
-
-See ``docs/api-guide.md`` and ``tutorials/SeqEval_tutorial.ipynb`` for more
-examples. Benchmark configs live in ``Runs/configs/`` and use scripts under
-``Tools/``. Update the external resource paths before running them.
+Benchmark configs live in ``Runs/configs/`` and use scripts under ``Tools/``.
+Update the external resource paths before running them. Batch configuration
+and output details are described in ``docs/batch-calculation.md``.

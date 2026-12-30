@@ -67,12 +67,14 @@ From a source checkout:
 python scripts/batch_calculate.py --config /path/to/batch.json
 ```
 
-After `pip install -e .`, the same workflow is available as:
+From the repository root, the module entry point runs the same workflow:
 
 ```bash
-seqeval-cal --config /path/to/batch.json
 python -m seqeval.cli --config /path/to/batch.json
 ```
+
+For executable Python examples, see
+[`tutorials/SeqEval_tutorial.ipynb`](../tutorials/SeqEval_tutorial.ipynb).
 
 All relative paths, including output paths, resolve against the JSON file's
 directory. `singlecell_tasks` and `celltype_tasks` are maps from task names to

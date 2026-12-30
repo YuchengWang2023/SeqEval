@@ -9,50 +9,12 @@ params:
   # ---- Runtime ----
   device_id: "1"
   num_gpus: 1
-  
+
   # ---- Datasets: each entry is merged with the params above and triggers one run ----
   data:
 
-    # Figure5
-    # - name: CellType_DNase_HepG2_trans2episomal
-    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2episomal/DNase_complete_starting_sequences_DNADiffusion.tsv
-    #   saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2episomal/CellType/DNase_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-    #   save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2episomal/CellType/DNase_HepG2_Complete/DNADiffusion
-
-    - name: CellType_DNase_HepG2_trans2lenti
-      data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2lenti/DNase_complete_starting_sequences_DNADiffusion.tsv
-      saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-      save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_HepG2_Complete/DNADiffusion
-
-    # - name: CellType_EpisomalMPRA_RandomDownsample_0p01_HepG2
-    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p01/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences_DNADiffusion.tsv
-    #   saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/RandomDownsample_0p01/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-    #   save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/RandomDownsample_0p01/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion
-
-    # - name: CellType_EpisomalMPRA_RandomDownsample_0p001_HepG2
-    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p001/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences_DNADiffusion.tsv
-    #   saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/RandomDownsample_0p001/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-    #   save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/RandomDownsample_0p001/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion
-
-    # - name: CellType_EpisomalMPRA_OfflineDownsample_HepG2
-    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences_DNADiffusion.tsv
-    #   saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/OfflineDownsample/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-    #   save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/OfflineDownsample/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion
-
-    # - name: CellType_EpisomalMPRA_OfflineDownsample_0p5_HepG2
-    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline_0p5/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences_DNADiffusion.tsv
-    #   saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/OfflineDownsample_0p5/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-    #   save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/OfflineDownsample_0p5/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion
-
-
-    # Complete CellType experiments
-    # - name: 10_CellType_EpisomalMPRA_HepG2
-    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences_DNADiffusion.tsv
-    #   saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-    #   save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion
-
-    # - name: 10_CellType_LentiMPRA_HepG2
-    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences_DNADiffusion.tsv
-    #   saved_data_path: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/LentiMPRA_HepG2_Complete/DNADiffusion/complete_training_data.pkl
-    #   save_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/LentiMPRA_HepG2_Complete/DNADiffusion
-
+    # CellType example
+    - name: CellType_EpisomalMPRA_HepG2
+      data_path: SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences_DNADiffusion.tsv
+      saved_data_path: SeqEval_Bench_Results/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion/complete_training_data.pkl
+      save_dir: SeqEval_Bench_Results/CellType/EpisomalMPRA_HepG2_Complete/DNADiffusion

@@ -59,12 +59,5 @@ pip install -r "${SCRIPT_DIR}/requirements.txt"
 echo ">>> Installing flash-attn 2.8.1 from local wheel"
 pip install "${FLASH_ATTN_WHL}"
 
-# 6. Install the local evaluation package
-echo ">>> Installing the local SeqEval package"
-pip install -e "${SCRIPT_DIR}"
-
-# 7. Verify the installation
-echo ">>> Verifying installation"
-python -c "from seqeval import SeqEval; import torch; import flash_attn; print('torch:', torch.__version__, '| CUDA:', torch.version.cuda, '| flash-attn:', flash_attn.__version__)"
 
 echo ">>> Done! Activate with: conda activate ${ENV_NAME}"

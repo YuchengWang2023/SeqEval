@@ -3,6 +3,50 @@ SeqEval
 
 SeqEval is a framework for benchmarking AI-guided design of cis-regulatory DNA across diverse datasets and complementary evaluation dimensions.
 
+Introduction
+------------
+
+SeqEval systematically benchmarks eight AI-guided regulatory DNA design
+algorithms across 12 reference datasets spanning three assay types and multiple
+cellular contexts. It covers regulatory activity maximization in individual
+cell types, cell-type specificity maximization, and design under reference-data
+constraints.
+
+Fifteen quantitative metrics assess six complementary dimensions of design
+performance: predicted functional performance, sequence novelty, sequence
+diversity, regulatory plausibility, synthesizability, and computational
+efficiency.
+
+Workflow
+--------
+
+.. image:: docs/images/workflow-overview.png
+   :alt: SeqEval reference datasets, design tasks, and benchmarked algorithms
+   :width: 100%
+   :align: center
+
+.. image:: docs/images/workflow-metrics.png
+   :alt: SeqEval metrics across six dimensions of design performance
+   :width: 100%
+   :align: center
+
+Project Layout
+--------------
+
+.. code-block:: text
+
+   seqeval/
+   ├── seqeval/        # evaluation package
+   ├── seq2func/       # sequence-to-function models
+   ├── tests/         # package tests
+   ├── tutorials/     # notebooks and examples
+   ├── Runs/          # benchmark configs and launchers
+   ├── Tools/         # benchmark algorithms and predictors
+   ├── docs/
+   ├── environment.yml
+   ├── requirements.txt
+   └── setup_env.sh
+
 Installation
 ------------
 
@@ -36,8 +80,6 @@ The script will automatically:
 1. Create the ``SeqEval`` conda environment (Python 3.12.13)
 2. Install all dependencies from ``requirements.txt``
 3. Install FlashAttention 2.8.1 from the wheel you provided
-4. Install the local SeqEval package
-5. Verify the installation
 
 When it finishes, activate the environment with:
 
@@ -62,13 +104,6 @@ If you prefer to install step by step:
    # 3. Install FlashAttention from your local wheel
    pip install /path/to/flash_attn-2.8.1+cu12torch2.10cxx11abiTRUE-cp312-cp312-linux_x86_64.whl
 
-   # 4. Install the local package from the repository root
-   pip install -e .
-
-.. note::
-
-   Do not install ``flash-attn`` from PyPI — it would trigger a lengthy
-   source build and may produce a binary incompatible with this PyTorch ABI.
 
 External Resources: Pretrained Models
 --------------------------------------
@@ -167,6 +202,14 @@ replace the upstream checkout or its ``uv`` environment. The benchmark entry
 point ``benchmark_DNADiffusion.py`` launches training with ``uv run``, so that
 environment must already be in place.
 
+Training Data and Checkpoints
+-----------------------------
+
+All data used for training, preprocessing scripts, processed datasets, and
+model training checkpoints are hosted on Hugging Face.
+
+Hugging Face resource link: ``xxx`` (placeholder; to be updated).
+
 Usage
 -----
 
@@ -223,35 +266,20 @@ Everything produced by a run is stored in the ``save_dir`` of the corresponding
    Re-running the same config overwrites the files in ``save_dir``.
    Change ``save_dir`` (or back up the directory) to keep previous results.
 
-Sequence Evaluation API
------------------------
+Sequence Evaluation
+-------------------
 
-The Python package can also be installed separately for basic sequence metrics:
-
-.. code-block:: bash
-
-   pip install -e .
-
-.. code-block:: python
-
-   import pandas as pd
-   from seqeval import SeqEval
-
-   evaluation = SeqEval(pd.DataFrame({"Sequence": ["ACGT", "GGGG", "ATAT"]}))
-   evaluation.cal.add_GC_content()
-   evaluation.cal.add_complexity_score()
-   evaluation.save("seqeval_state.pkl")
-   restored = SeqEval.load("seqeval_state.pkl")
-
-Optional model dependencies are available through package extras, for example
-``pip install -e ".[seq2function]"``. See `the API guide <docs/api-guide.md>`_
-and ``tutorials/SeqEval_tutorial.ipynb`` for the full calculation API.
+See the `SeqEval tutorial <tutorials/SeqEval_tutorial.ipynb>`_ for individual
+metrics, model predictions and embeddings, motif and seqlet calculations,
+BLAT, tool ranking, and saving or loading results. The notebook also covers
+one-call workflows for single objects and multiple tasks. Open it from the
+repository root or the ``tutorials/`` directory in the ``SeqEval`` environment.
 
 Batch Calculation
 -----------------
 
 Run the complete evaluation workflow for SingleCell and CellType tasks with
-``batch_calculate(...)``, or call ``evaluation.cal.calculate_all(...)`` on one
+``batch_calculate(...)``, or call ``se.cal.calculate_all(...)`` on one
 object. Configure local input files, model checkpoints and reference motifs in
 ``Runs/configs/batch_calculate.example.json``, then run:
 
@@ -259,29 +287,7 @@ object. Configure local input files, model checkpoints and reference motifs in
 
    python scripts/batch_calculate.py --config /path/to/batch.json
 
-After installation, ``seqeval-cal --config /path/to/batch.json`` is equivalent.
 Existing task results are reused; pass ``--overwrite`` to recompute. See the
-`batch calculation guide <docs/batch-calculation.md>`_ for the Python API,
+`SeqEval tutorial <tutorials/SeqEval_tutorial.ipynb>`_ for Python examples and
+the `batch calculation guide <docs/batch-calculation.md>`_ for configuration,
 CellType specificity, stage selection and output layout.
-
-Project Layout
---------------
-
-.. code-block:: text
-
-   seqeval/
-   ├── seqeval/        # evaluation package: cal, core, io, tools
-   ├── seq2func/       # sequence-to-function models
-   ├── tests/         # package tests
-   ├── tutorials/     # notebooks and examples
-   ├── Runs/          # benchmark configs and launchers
-   ├── Tools/         # benchmark algorithms and predictors
-   ├── Preprocess/    # benchmark input preparation
-   ├── docs/          # documentation and API guide
-   ├── environment.yml
-   ├── requirements.txt
-   └── setup_env.sh
-
-All benchmark configs use the ``SeqEval`` conda environment. Dataset, output,
-executable, and pretrained-model paths in configs and examples are local paths;
-adjust them to your machine before launching a benchmark.
