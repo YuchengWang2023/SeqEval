@@ -35,7 +35,7 @@ Project Layout
 
 .. code-block:: text
 
-   seqeval/
+   SeqEval/
    ├── seqeval/        # evaluation package
    ├── seq2func/       # sequence-to-function models
    ├── tests/         # package tests
@@ -205,10 +205,22 @@ environment must already be in place.
 Training Data and Checkpoints
 -----------------------------
 
-All data used for training, preprocessing scripts, processed datasets, and
-model training checkpoints are hosted on Hugging Face.
+Preprocessing scripts, processed datasets, and dataset-specific model
+checkpoints are available on Hugging Face:
 
-Hugging Face resource link: ``xxx`` (placeholder; to be updated).
+.. list-table::
+   :header-rows: 1
+   :widths: 25 55 20
+
+   * - Resource
+     - Description
+     - Download Link
+   * - Data and processing scripts
+     - Preprocessing scripts and processed datasets used for training.
+     - `Download <https://huggingface.co/datasets/TongjiZhanglab/SeqEval>`__
+   * - Model checkpoints
+     - Trained model checkpoints for the different datasets.
+     - `Download <https://huggingface.co/TongjiZhanglab/SeqEval>`__
 
 Usage
 -----
