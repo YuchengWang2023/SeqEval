@@ -1,0 +1,6 @@
+checkpoint_path: "/share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_HepG2_Complete/DNADiffusion/model_epoch1921_step713062_valloss_0.0351.pt"
+# checkpoint_path: "checkpoints/DNA-Diffusion.pt"
+sample_batch_size: 32
+number_of_samples: 256
+guidance_scale: 7.0
+save_dir: "/share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_HepG2_Complete/DNADiffusion"

@@ -1,0 +1,689 @@
+env: SeqEval
+
+script: ../../Tools/Ctrl-DNA/ctrl_dna/benchmark_CtrlDNA.py
+
+work_dir: ../../Tools/Ctrl-DNA/ctrl_dna
+
+
+params:
+  # ---- Runtime ----
+  device_id: 3
+
+  # ---- Ctrl-DNA hyperparameters ----
+  max_len: 200
+  lambda_lr: 0.0003
+  lambda_value: [0.5, 0.5]
+  tfbs_ratio: 0.1
+  oracle_type: paired
+  seed: 0
+  lr: 0.0001
+  batch_size: 256
+  max_iter: 100
+  epoch: 5
+
+  meme_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Additional_data/human/20260123061938_JASPAR2026_combined_matrices_695344.meme
+  ppms_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Additional_data/human/selected_ppms.csv
+
+  # ---- Datasets: each entry is merged with the params above and triggers one run ----
+  data:
+
+    # # Figure5
+    # - name: CellType_DNase_HepG2_trans2episomal
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2episomal/DNase_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [0.0, 0.0, 0.0]
+    #   score_max: [5.285814, 6.625859, 6.929440]
+    #   whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/Ctrl-DNA/complete/DNase_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2episomal/CellType/DNase_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/HepG2_complete_alphagenome/best_loss_epoch0_loss0.3194.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.3486.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch1_loss0.4720.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: CellType_DNase_K562_trans2episomal
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2episomal/DNase_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [0.0, 0.0, 0.0]
+    #   score_max: [5.285814, 6.625859, 6.929440]
+    #   whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/Ctrl-DNA/complete/DNase_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2episomal/CellType/DNase_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/HepG2_complete_alphagenome/best_loss_epoch0_loss0.3194.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.3486.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch1_loss0.4720.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: CellType_DNase_SKNSH_trans2episomal
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2episomal/DNase_complete_starting_sequences.tsv
+    #   task: "functional_score_SKNSH"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [0.0, 0.0, 0.0]
+    #   score_max: [5.285814, 6.625859, 6.929440]
+    #   whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/SKNSH/Ctrl-DNA/complete/DNase_SKNSH__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2episomal/CellType/DNase_SKNSH_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/HepG2_complete_alphagenome/best_loss_epoch0_loss0.3194.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.3486.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch1_loss0.4720.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    - name: CellType_DNase_HepG2_trans2lenti
+      data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2lenti/DNase_complete_starting_sequences.tsv
+      task: "functional_score_HepG2"
+      cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+      score_min: [0.0, 0.0, 0.0]
+      score_max: [5.285814, 6.625859, 4.505324]
+      whether_softplus: True
+      gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/Ctrl-DNA/complete/DNase_HepG2__tfbs_freq_all.csv
+      out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_HepG2_Complete/CtrlDNA
+      predict_model: alphagenome
+      predict_model_ckpt:
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/HepG2_complete_alphagenome/best_loss_epoch0_loss0.3194.pt
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.3486.pt
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/WTC11/WTC11_complete_alphagenome/best_loss_epoch0_loss0.1258.pt
+      predict_model_config:
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    - name: CellType_DNase_K562_trans2lenti
+      data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2lenti/DNase_complete_starting_sequences.tsv
+      task: "functional_score_K562"
+      cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+      score_min: [0.0, 0.0, 0.0]
+      score_max: [5.285814, 6.625859, 4.505324]
+      whether_softplus: True
+      gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/Ctrl-DNA/complete/DNase_K562__tfbs_freq_all.csv
+      out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_K562_Complete/CtrlDNA
+      predict_model: alphagenome
+      predict_model_ckpt:
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/HepG2_complete_alphagenome/best_loss_epoch0_loss0.3194.pt
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.3486.pt
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/WTC11/WTC11_complete_alphagenome/best_loss_epoch0_loss0.1258.pt
+      predict_model_config:
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    - name: CellType_DNase_WTC11_trans2lenti
+      data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2lenti/DNase_complete_starting_sequences.tsv
+      task: "functional_score_WTC11"
+      cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+      score_min: [0.0, 0.0, 0.0]
+      score_max: [5.285814, 6.625859, 4.505324]
+      whether_softplus: True
+      gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/WTC11/Ctrl-DNA/complete/DNase_WTC11__tfbs_freq_all.csv
+      out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_WTC11_Complete/CtrlDNA
+      predict_model: alphagenome
+      predict_model_ckpt:
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/HepG2/HepG2_complete_alphagenome/best_loss_epoch0_loss0.3194.pt
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.3486.pt
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/WTC11/WTC11_complete_alphagenome/best_loss_epoch0_loss0.1258.pt
+      predict_model_config:
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+        - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: CellType_EpisomalMPRA_RandomDownsample_0p01_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p01/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/RandomDownsample_0p01/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p01/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch4_loss0.3214.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p01/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch3_loss0.4728.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p01/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch3_loss0.3954.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: CellType_EpisomalMPRA_RandomDownsample_0p001_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p001/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/RandomDownsample_0p001/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p001/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch9_loss0.4340.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p001/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch15_loss0.8343.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Random_0p001/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch10_loss0.3890.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: CellType_EpisomalMPRA_OfflineDownsample_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/OfflineDownsample/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch2_loss0.0979.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch0_loss0.1112.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch0_loss0.1288.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: CellType_EpisomalMPRA_OfflineDownsample_0p5_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline_0p5/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5/OfflineDownsample_0p5/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline_0p5/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch5_loss0.0704.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline_0p5/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.0703.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/Downsample/Offline_0p5/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch1_loss0.1015.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+
+    # Complete CellType experiments
+
+    # - name: 7_CellType_EpisomalMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/7/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 7_CellType_EpisomalMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/Ctrl-DNA/complete/EpisomalMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/7/CellType/EpisomalMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 7_CellType_EpisomalMPRA_SKNSH
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_SKNSH"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/Ctrl-DNA/complete/EpisomalMPRA_SKNSH__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/7/CellType/EpisomalMPRA_SKNSH_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: 7_CellType_LentiMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/Ctrl-DNA/complete/LentiMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/7/CellType/LentiMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 7_CellType_LentiMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/Ctrl-DNA/complete/LentiMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/7/CellType/LentiMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 7_CellType_LentiMPRA_WTC11
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_WTC11"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/Ctrl-DNA/complete/LentiMPRA_WTC11__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/7/CellType/LentiMPRA_WTC11_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: 8_CellType_EpisomalMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/8/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 8_CellType_EpisomalMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/Ctrl-DNA/complete/EpisomalMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/8/CellType/EpisomalMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 8_CellType_EpisomalMPRA_SKNSH
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_SKNSH"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/Ctrl-DNA/complete/EpisomalMPRA_SKNSH__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/8/CellType/EpisomalMPRA_SKNSH_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: 8_CellType_LentiMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/Ctrl-DNA/complete/LentiMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/8/CellType/LentiMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 8_CellType_LentiMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/Ctrl-DNA/complete/LentiMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/8/CellType/LentiMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 8_CellType_LentiMPRA_WTC11
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_WTC11"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/Ctrl-DNA/complete/LentiMPRA_WTC11__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/8/CellType/LentiMPRA_WTC11_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: 9_CellType_EpisomalMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/9/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 9_CellType_EpisomalMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/Ctrl-DNA/complete/EpisomalMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/9/CellType/EpisomalMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 9_CellType_EpisomalMPRA_SKNSH
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_SKNSH"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/Ctrl-DNA/complete/EpisomalMPRA_SKNSH__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/9/CellType/EpisomalMPRA_SKNSH_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: 9_CellType_LentiMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/Ctrl-DNA/complete/LentiMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/9/CellType/LentiMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 9_CellType_LentiMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/Ctrl-DNA/complete/LentiMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/9/CellType/LentiMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 9_CellType_LentiMPRA_WTC11
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_WTC11"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/Ctrl-DNA/complete/LentiMPRA_WTC11__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/9/CellType/LentiMPRA_WTC11_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: 10_CellType_EpisomalMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/Ctrl-DNA/complete/EpisomalMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/EpisomalMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 10_CellType_EpisomalMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/Ctrl-DNA/complete/EpisomalMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/EpisomalMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 10_CellType_EpisomalMPRA_SKNSH
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/CellType/EpisomalMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_SKNSH"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_SKNSH"]
+    #   score_min: [-6.227728, -5.609770, -8.162227]
+    #   score_max: [8.589416, 9.838334, 9.963708]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/Ctrl-DNA/complete/EpisomalMPRA_SKNSH__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/EpisomalMPRA_SKNSH_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch1_loss0.1986.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/K562/K562_complete_alphagenome/best_loss_epoch1_loss0.2687.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/EpisomalMPRA/SKNSH/SKNSH_complete_alphagenome/best_loss_epoch4_loss0.2790.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+
+    # - name: 10_CellType_LentiMPRA_HepG2
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_HepG2"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/Ctrl-DNA/complete/LentiMPRA_HepG2__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/LentiMPRA_HepG2_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 10_CellType_LentiMPRA_K562
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_K562"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/Ctrl-DNA/complete/LentiMPRA_K562__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/LentiMPRA_K562_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+
+    # - name: 10_CellType_LentiMPRA_WTC11
+    #   data_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/CellType/LentiMPRA_complete_starting_sequences.tsv
+    #   task: "functional_score_WTC11"
+    #   cell_types: ["functional_score_HepG2", "functional_score_K562", "functional_score_WTC11"]
+    #   score_min: [-3.338, -3.527, -5.263]
+    #   score_max: [5.036, 3.273, 6.657]
+    #   # whether_softplus: True
+    #   gt_freq_path: /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/Ctrl-DNA/complete/LentiMPRA_WTC11__tfbs_freq_all.csv
+    #   out_dir: /share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results/10/CellType/LentiMPRA_WTC11_Complete/CtrlDNA
+    #   predict_model: alphagenome
+    #   predict_model_ckpt:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/HepG2/HepG2_complete_alphagenome/best_loss_epoch19_loss0.1518.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/K562/K562_complete_alphagenome/best_loss_epoch2_loss0.0742.pt
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/LentiMPRA/WTC11/WTC11_complete_alphagenome/best_loss_epoch1_loss0.5075.pt
+    #   predict_model_config:
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors
+    #     - /share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_ExternalSource/huggingface/gtca/alphagenome_pytorch/model_all_folds.safetensors

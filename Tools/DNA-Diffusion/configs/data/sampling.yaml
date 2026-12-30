@@ -1,0 +1,6 @@
+_target_: src.dnadiffusion.data.dataloader.get_dataset_for_sampling
+data_path: "/share/home/u25056/wangyucheng/projects/SeqEval/Fig1/simulator/design-dna-backup/SeqEval_Bench_Data/DNase/CellType_trans2lenti/DNase_complete_starting_sequences_DNADiffusion.tsv"
+saved_data_path: "/share/home/u25056/wangyucheng/projects/SeqEval_Bench_Results_Fig5_trans2lenti/CellType/DNase_HepG2_Complete/DNADiffusion/complete_training_data.pkl"
+load_saved_data: True
+debug: False
+cell_types: null  # null means all cell types, or specify like ["K562", "HepG2"]

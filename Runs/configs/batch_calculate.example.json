@@ -1,0 +1,35 @@
+{
+  "output_dir": "../../results/evaluation",
+  "singlecell_tasks": {
+    "EpisomalMPRA_HepG2": "/path/to/singlecell/EpisomalMPRA_HepG2.tsv"
+  },
+  "celltype_tasks": {
+    "EpisomalMPRA_HepG2": "/path/to/celltype/EpisomalMPRA_HepG2.tsv"
+  },
+  "natural_data": {
+    "EpisomalMPRA_HepG2": "/path/to/natural/EpisomalMPRA_HepG2.tsv"
+  },
+  "checkpoints": {
+    "EpisomalMPRA_HepG2": "/path/to/checkpoints/EpisomalMPRA_HepG2.pt",
+    "EpisomalMPRA_K562": "/path/to/checkpoints/EpisomalMPRA_K562.pt",
+    "EpisomalMPRA_SKNSH": "/path/to/checkpoints/EpisomalMPRA_SKNSH.pt"
+  },
+  "reference_motifs": {
+    "EpisomalMPRA_HepG2": [
+      "REPLACE_WITH_REFERENCE_MOTIF_NAME"
+    ]
+  },
+  "options": {
+    "dnabert2_model_path": "/path/to/DNABERT-2-117M",
+    "dnabert2_conda_env": "dnabert2",
+    "blat_exe": "/path/to/blat",
+    "stages": [
+      "sequence",
+      "models",
+      "dnabert2",
+      "motifs",
+      "seqlets",
+      "blat"
+    ]
+  }
+}

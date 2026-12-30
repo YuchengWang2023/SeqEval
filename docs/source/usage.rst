@@ -1,34 +1,31 @@
 Usage
 =====
 
-.. _installation:
-
 Installation
 ------------
 
-To use Lumache, first install it using pip:
+From the repository root, install the evaluation package:
 
-.. code-block:: console
+.. code-block:: bash
 
-   (.venv) $ pip install lumache
+   pip install -e .
 
-Creating recipes
-----------------
+For the full GPU benchmark environment, follow ``README.rst`` and run
+``setup_env.sh`` with the required local FlashAttention wheel. Activate
+``SeqEval`` before launching benchmark runs.
 
-To retrieve a list of random ingredients,
-you can use the ``lumache.get_random_ingredients()`` function:
+Sequence evaluation
+-------------------
 
-.. autofunction:: lumache.get_random_ingredients
+.. code-block:: python
 
-The ``kind`` parameter should be either ``"meat"``, ``"fish"``,
-or ``"veggies"``. Otherwise, :py:func:`lumache.get_random_ingredients`
-will raise an exception.
+   import pandas as pd
+   from seqeval import SeqEval
 
-.. autoexception:: lumache.InvalidKindError
+   evaluation = SeqEval(pd.DataFrame({"Sequence": ["ACGT", "GGGG"]}))
+   evaluation.cal.add_GC_content()
+   evaluation.save("seqeval_state.pkl")
 
-For example:
-
->>> import lumache
->>> lumache.get_random_ingredients()
-['shells', 'gorgonzola', 'parsley']
-
+See ``docs/api-guide.md`` and ``tutorials/SeqEval_tutorial.ipynb`` for more
+examples. Benchmark configs live in ``Runs/configs/`` and use scripts under
+``Tools/``. Update the external resource paths before running them.

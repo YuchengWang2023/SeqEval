@@ -1,7 +1,8 @@
 API
 ===
 
-.. autosummary::
-   :toctree: generated
+.. automodule:: seqeval
+   :members:
 
-   lumache
+.. autoclass:: seqeval.SeqEval
+   :members:
